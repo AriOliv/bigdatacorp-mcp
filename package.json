@@ -1,0 +1,54 @@
+{
+  "name": "@bigdatacorp/mcp",
+  "version": "0.1.0",
+  "description": "Unofficial MCP Server for BigDataCorp BigBoost API - data on people, companies, vehicles, real estate and more",
+  "type": "module",
+  "main": "build/index.js",
+  "types": "build/index.d.ts",
+  "bin": {
+    "bigdatacorp-mcp": "./build/index.js"
+  },
+  "files": [
+    "build/**"
+  ],
+  "exports": {
+    ".": {
+      "types": "./build/index.d.ts",
+      "import": "./build/index.js"
+    }
+  },
+  "scripts": {
+    "start": "node build/index.js",
+    "start:http": "node build/http-server.js",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "bigdatacorp",
+    "bigboost",
+    "mcp",
+    "model-context-protocol",
+    "data",
+    "kyc",
+    "kyb",
+    "ai",
+    "claude",
+    "cursor"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.10.0",
+    "axios": "^1.9.0",
+    "dotenv": "^16.4.5",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.15.2",
+    "typescript": "^5.8.3"
+  }
+}
